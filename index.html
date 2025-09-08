@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robô de Empates</title>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+  <h1>Últimos Empates</h1>
+  <ul id="lista"></ul>
+
+  <h2 id="chance"></h2>
+
+  <script>
+    // Lista de horários de empates
+    let empates = ["10:15", "11:42", "12:07", "13:55", "14:20", "15:05"];
+
+    // Mostrar os empates
+    let lista = document.getElementById("lista");
+    empates.forEach(e => {
+      let li = document.createElement("li");
+      li.textContent = e;
+      lista.appendChild(li);
+    });
+
+    // Calcular chance (exemplo: total de empates dividido por 100 jogadas)
+    let chance = (empates.length / 100) * 100;
+    document.getElementById("chance").textContent =
+      "Chance estimada de novo empate: " + chance.toFixed(2) + "%";
+  </script>
+</body>
+</html>
